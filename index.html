@@ -1,165 +1,560 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Firefly Initiative</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Shadows+Into+Light&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Base styles and font declarations */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #1a1a2e; /* Deep purple background */
-            color: #e0e0e0;
-            overflow-x: hidden;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="facebook-domain-verification" content="5y9d65qy0n6r3yzszdstitm5kz1ac5" />
+<meta name="theme-color" content="#36254b">
+<title>The Firefly Collective | Harm Reduction & Peer Support in Athens, GA</title>
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'primary': 'var(--color-primary)',
+                    'accent': 'var(--color-accent)', // Links 'accent' class to the variable
+                    'background': 'var(--color-background)',
+                }
+            }
         }
+    }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;600&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+    /* Custom Tailwind Configuration for Brand Colors & Fonts */
+    :root {
+        --color-primary: #36254b; /* Deep Purple */
+        --color-accent: #FFA726;  /* Warm Amber/Yellow */
+        --color-background: #1a1122; /* Very Dark Purple/Slate for "twilight" feel */
+    }
+    
+    /* CRITICAL FIX: Ensure the BODY tag gets the correct background color */
+    body {
+        background-color: var(--color-background) !important; 
+        color: white;
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+    }
+    
+    /* FIX: Remove default link underlines */
+    a {
+        text-decoration: none;
+    }
+	/* Fix for "The Firefly" logo hover color */
+a:hover, a:focus {
+    color: var(--color-accent) !important;
+}
 
-        .shadows-into-light {
-            font-family: 'Shadows Into Light', cursive;
-        }
+    /* Apply default styles to the main page content wrapper that will hold the page_content.html */
+    .wp-block-post-content {
+        background-color: var(--color-background);
+    }
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-inter { font-family: 'Inter', sans-serif; }
+    .font-shadows { font-family: 'Shadows Into Light', cursive; }
 
-        .montserrat {
-            font-family: 'Montserrat', sans-serif;
-        }
-        
-        /* Custom Firefly Animation */
-        .firefly {
-            position: absolute;
-            width: 5px;
-            height: 5px;
-            background-color: #ffa726; /* Warm amber */
-            border-radius: 50%;
-            box-shadow: 0 0 10px 5px rgba(255, 193, 7, 0.7);
-            animation: glow 20s infinite;
-            opacity: 0;
-            z-index: 10;
-        }
+    /* Smooth Scrolling & Responsive Design */
+    html { scroll-behavior: smooth; }
 
-        /* Adds a glow effect to the icon */
-        .icon-glow {
-            filter: drop-shadow(0 0 10px #ffa726);
-        }
+    /* Subtle glowing effect for cards and CTA buttons */
+    .glowing-shadow {
+        box-shadow: 0 0 5px rgba(255, 167, 38, 0.4), 0 0 10px rgba(255, 167, 38, 0.2);
+        transition: all 0.3s ease;
+    }
+    .glowing-shadow:hover {
+        box-shadow: 0 0 8px rgba(255, 167, 38, 0.6), 0 0 15px rgba(255, 167, 38, 0.4);
+    }
 
-        /* Keyframes for the glowing effect */
-        @keyframes glow {
-            0% { transform: scale(1); opacity: 0; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(1); opacity: 0; }
-        }
+    /* Program Card Toggles */
+    .program-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+    }
+    .program-card.active .program-content {
+        max-height: 500px; /* Arbitrarily large enough value */
+        transition: max-height 0.6s ease-in;
+    }
 
-        /* Keyframes for firefly movement */
-        @keyframes move-firefly {
-            0% { transform: translate(0, 0); }
-            25% { transform: translate(15vw, -5vh); }
-            50% { transform: translate(30vw, 10vh); }
-            75% { transform: translate(10vw, 25vh); }
-            100% { transform: translate(0, 0); }
-        }
+    /* --- FIREFLY ANIMATION STYLES --- */
+    .firefly {
+        position: fixed; 
+        width: 5px;
+        height: 5px;
+        background-color: var(--color-accent); 
+        border-radius: 50%;
+        box-shadow: 0 0 10px 5px rgba(255, 193, 7, 0.7);
+        opacity: 0;
+        z-index: 0; 
+        pointer-events: none; 
+    }
+
+    /* Keyframes for the glowing effect (flicker) */
+    @keyframes glow {
+        0% { transform: scale(1); opacity: 0; }
+        50% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
+    }
+    
+    /* Keyframes for firefly movement */
+    @keyframes move-firefly {
+        0%, 100% { transform: translate(0, 0); }
+        25% { transform: translate(15vw, -5vh); }
+        50% { transform: translate(30vw, 10vh); }
+        75% { transform: translate(10vw, 25vh); }
+    }
+	
+	@keyframes pulseGlow {
+  0% { box-shadow: 0 0 5px rgba(255, 167, 38, 0.4); }
+  50% { box-shadow: 0 0 15px rgba(255, 167, 38, 0.8); }
+  100% { box-shadow: 0 0 5px rgba(255, 167, 38, 0.4); }
+}
+.button-pulse {
+  animation: pulseGlow 2s infinite;
+}
+	/* === Firefly Collective Button Style === */
+.firefly-btn {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px rgba(255, 167, 38, 0.4), 0 0 10px rgba(255, 167, 38, 0.2);
+}
+.firefly-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(255, 167, 38, 0.6), 0 0 15px rgba(255, 167, 38, 0.4);
+  text-decoration: none;
+}
+.firefly-btn:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+	/* === Firefly Hero CTA Button === */
+.firefly-btn-hero {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem; /* larger text */
+  padding: 1rem 2.25rem; /* bigger padding */
+  border-radius: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 167, 38, 0.6), 0 0 25px rgba(255, 167, 38, 0.4);
+}
+
+.firefly-btn-hero:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(255, 167, 38, 0.8), 0 0 30px rgba(255, 167, 38, 0.5);
+  text-decoration: none;
+}
+
+.firefly-btn-hero:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+	
     </style>
-</head>
-<body class="bg-[#1a1a2e] text-[#e0e0e0] font-inter">
 
-    <!-- Firefly container for animations -->
-    <div id="firefly-container"></div>
 
-    <div class="min-h-screen flex flex-col items-center py-12 px-4 relative z-20">
-        <!-- Header Section -->
-        <header class="text-center mb-12">
-            <h1 class="montserrat text-5xl md:text-7xl font-bold text-[#ffa726] mb-0 flex items-center justify-center space-x-4">
-                <!-- Firefly Icon -->
-                <img src="https://lh3.googleusercontent.com/d/1MmYsutovtMdT9pNnlsMRVn7d9WXu2gxP" alt="Firefly Initiative Logo for Dark Backgrounds">
-            </h1>
-        </header>
+<!-- Firefly Container - Fixed to the viewport -->
+<div id="firefly-container" class="fixed inset-0 pointer-events-none z-0"></div>
+<!-- The main wrapper is necessary to ensure the WordPress content area doesn't break the layout -->
+<div class="min-h-screen"> 
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-primary/95 shadow-lg border-b border-accent/20 backdrop-blur-sm">
+        <div class="container mx-auto p-4 flex justify-between items-center max-w-7xl">
+            <!-- LOGO ICON AND TITLE -->
+             <a href="https://thefireflycollective.org" class="flex items-center space-x-2 text-2xl font-montserrat font-regular text-white/80 text-decoration-none">
+                <img src="https://lh3.googleusercontent.com/d/1vXcEqX8HW8Z1cTDIjCt2JllsDqEkd4hU" 
+                     alt="The Firefly Collective Logo Icon: a glowing firefly" 
+                     class="h-7 w-7 rounded-full object-cover glowing-shadow"
+                     onerror="this.onerror=null; this.src='https://placehold.co/28x28/FFA726/36254b?text=F'">THE FIREFLY<span class="text-accent">COLLECTIVE</span>
+            </a>
+            <!-- END LOGO UPDATE -->
 
-        <!-- Mission Section -->
-        <main class="max-w-4xl mx-auto space-y-16">
-            <section class="bg-[#2a2a44] p-8 md:p-12 rounded-2xl shadow-lg border border-opacity-30 border-[#ffa726]">
-                <h3 class="montserrat text-3xl md:text-4xl text-[#ffa726] mb-4 text-center">Our Mission: A Guiding Light</h3>
-                <p class="text-lg text-center leading-relaxed">
-                    The Firefly Initiative is founded on the belief that everyone deserves access to compassionate support and the resources necessary to make informed decisions about their own health and well-being. Our mission is to provide holistic harm reduction resource programs for safe supplies, resource education, and peer support to unhoused and low-income individuals facing substance use disorder. We support people in making their own choices with dignity and autonomy.
-                </p>
-                <p class="text-lg text-center leading-relaxed mt-4">
-                    The firefly, a familiar symbol in North Georgia, represents hope, guidance, and resilience. We are committed to being a steady, compassionate source of support for our neighbors as they navigate their personal journeys and systemic challenges.
-                </p>
-            </section>
+            <nav class="hidden md:flex space-x-6 text-white/90">
+                <a href="/home#mission" class="hover:text-accent transition duration-200">Our Approach</a>
+                <a href="/home#programs" class="hover:text-accent transition duration-200">Programs</a>
+                <a href="/home#values" class="hover:text-accent transition duration-200">Values</a>
+                <a href="/home#involved" class="hover:text-accent transition duration-200">Get Involved</a>
+                <a href="/contact" class="hover:text-accent transition duration-200">Contact</a>
+            </nav>
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <nav id="mobile-menu" class="hidden md:hidden bg-primary shadow-inner p-4 text-center">
+			<a href="/home#mission" class="block py-2 hover:text-accent transition duration-200 border-b border-white/10" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Our Approach</a>
+            <a href="/home#programs" class="block py-2 hover:text-accent transition duration-200 border-b border-white/10" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Programs</a>
+            <a href="/home#values" class="block py-2 hover:text-accent transition duration-200 border-b border-white/10" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Values</a>
+            <a href="/home#involved" class="block py-2 hover:text-accent transition duration-200 border-b border-white/10" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Get Involved</a>
+            <a href="/contact" class="block py-2 hover:text-accent transition duration-200 border-b border-white/10" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+        </nav>
+    </header>
 
-            <!-- Values Section -->
-            <section class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
-                <div class="bg-[#2a2a44] p-8 rounded-2xl shadow-lg border border-opacity-30 border-[#ffa726] hover:scale-105 hover:shadow-[0_0_20px_5px_rgba(255,167,38,0.7)] transition-all duration-700">
-                    <h4 class="montserrat text-2xl text-[#ffa726] mb-2">Respect</h4>
-                    <p>We honor the inherent worth and dignity of every individual, championing their autonomy and approaching all interactions with empathy and compassion.</p>
+
+
+
+<!-- MAIN SITE CONTENT -->
+
+
+
+<main>
+<section id="top"></section>
+        <!-- 1. Hero Section — “The Light We Carry” -->
+        <section id="home" class="min-h-screen flex items-center justify-center text-center p-6 relative" style="background-image: linear-gradient(145deg, var(--color-background), var(--color-primary));">
+            <div class="max-w-4xl space-y-8 py-20 relative z-10">
+                <!-- HERO SECTION TEXT -->
+
+                <h1 class="font-montserrat text-4xl sm:text-6xl md:text-7xl font-regular leading-tight">
+                    No one should be left <span class="text-accent font-shadows"><br>in the dark</span>.
+                </h1>
+                <p class="text-xl sm:text-2xl text-white/80 max-w-3xl mx-auto">
+                    The Firefly Collective works alongside our neighbors in Athens, Georgia to provide compassionate harm-reduction support, life-saving resources, and peer connection.
+<br><br>
+✨ Every small light helps guide the way.
+		</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 pt-6">
+                   <!--I need help button <a href="#contact" class="px-8 py-3 bg-accent text-primary font-bold rounded-xl glowing-shadow hover:bg-white transition duration-300 transform hover:scale-105">
+                        I Need Help
+                    </a> -->
+                    <a href="#involved" class=" firefly-btn-hero px-8 py-3 bg-primary text-accent font-bold rounded-xl border border-accent glowing-shadow hover:bg-accent/10 transition duration-300 transform hover:scale-105">
+                        Get Involved
+                    </a>
+                   <a href="https://donate.stripe.com/00waEPboz4Sp6548WHbo400" class="firefly-btn-hero px-8 py-3 bg-primary text-accent font-bold rounded-xl border border-accent glowing-shadow hover:bg-accent/10 transition duration-300 transform hover:scale-105">
+                        Donate
+                    </a>
                 </div>
-                <div class="bg-[#2a2a44] p-8 rounded-2xl shadow-lg border border-opacity-30 border-[#ffa726] hover:scale-105 hover:shadow-[0_0_20px_5px_rgba(255,167,38,0.7)] transition-all duration-700">
-                    <h4 class="montserrat text-2xl text-[#ffa726] mb-2">Equity</h4>
-                    <p>We address systemic barriers and work to ensure that everyone has fair access to the resources they need to thrive.</p>
-                </div>
-                <div class="bg-[#2a2a44] p-8 rounded-2xl shadow-lg border border-opacity-30 border-[#ffa726] hover:scale-105 hover:shadow-[0_0_20px_5px_rgba(255,167,38,0.7)] transition-all duration-700">
-                    <h4 class="montserrat text-2xl text-[#ffa726] mb-2">Empowerment</h4>
-                    <p>We support individuals in building the skills and confidence to make self-directed choices about their own health and well-being.</p>
-                </div>
-                <div class="bg-[#2a2a44] p-8 rounded-2xl shadow-lg border border-opacity-30 border-[#ffa726] hover:scale-105 hover:shadow-[0_0_20px_5px_rgba(255,167,38,0.7)] transition-all duration-700">
-                    <h4 class="montserrat text-2xl text-[#ffa726] mb-2">Collaboration</h4>
-                    <p>We work alongside our community partners, stakeholders, and participants toward shared goals.</p>
-                </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Transition Section -->
-            <section class="bg-[#2a2a44] p-8 md:p-12 rounded-2xl shadow-lg border border-opacity-30 border-[#ffa726]">
-                <h3 class="montserrat text-3xl md:text-4xl text-[#ffa726] mb-4 text-center">A New Chapter, The Same Commitment</h3>
-                <p class="text-lg text-center leading-relaxed">
-                    While our name has changed from Jubilee Harm Reduction, our mission to provide compassionate care and resources remains our top priority. The transition to The Firefly Initiative is a positive step forward, built to strengthen our ability to serve the Athens community for years to come.
-                </p>
-                <p class="text-lg text-center leading-relaxed mt-4">
-                    Our commitment to our neighbors and the people we serve is unwavering. You can expect a seamless process with no disruption to the vital resources and support you have come to rely on. We are evolving, not ending, and are dedicated to continuing to be a guiding light on the path toward self-directed choices and well-being.
-                </p>
-            </section>
+        <!-- 2. Mission & Approach -->
+        <section id="mission" class="py-20 p-6 bg-primary">
+            <div class="container mx-auto max-w-7xl">
+                <h2 class="text-4xl font-montserrat font-regular text-center mb-12 border-b-2 border-accent/50 pb-4">Our Mission &amp; Approach</h2>
+                <p class="text-xl text-white/80 max-w-4xl mx-auto text-center mb-16">
+                    We believe harm reduction is <span class="text-accent text-4x1">love in practice</span>. We meet neighbors where they are — with supplies, respect, and peer connection. Our goal: reduce harm, share resources, and create belonging for people left out of traditional care systems.<br><br>The <span class="text-accent">firefly</span>, a symbol of guidance and resilience, represents our commitment to being a steady, compassionate light for our neighbors as they navigate their personal journeys.
 
-            <!-- Firefly Logo -->
-            <div class="relative flex justify-center my-[-2rem] z-20">
-                <img src="https://lh3.googleusercontent.com/d/19l1wwzxg_KlFFrrPjE_WG6YKBAgMRVBh" alt="The Firefly Initiative Logo" class="w-24 h-24 icon-glow transform rotate-25">
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Blurb 1: Who we are - APPLYING font-shadows HERE -->
+                    <div class="p-6 rounded-xl bg-primary/80 border border-accent/20 glowing-shadow">
+                        <div class="text-accent text-3xl mb-3">✨</div>
+                        <h3 class="font-shadows text-4xl font-regular text-accent">Who We Are</h3>
+                        <p class="text-white/70">A grassroots,  peer-led collective  in Athens, GA — people with lived experience, dedicated volunteers, and allies working together.</p>
+                    </div>
+                    <!-- Blurb 2: How we work - APPLYING font-shadows HERE -->
+                    <div class="p-6 rounded-xl bg-primary/80 border border-accent/20 glowing-shadow">
+                        <div class="text-accent text-3xl mb-3">🤝</div>
+                        <h3 class="font-shadows text-4xl font-regular text-accent">How We Work</h3>
+                        <p class="text-white/70">Low-threshold outreach, essential supplies, and peer support — always grounded in  safety, dignity, and autonomy .</p>
+                    </div>
+                    <!-- Blurb 3: Why it matters - APPLYING font-shadows HERE -->
+                    <div class="p-6 rounded-xl bg-primary/80 border border-accent/20 glowing-shadow">
+                        <div class="text-accent text-3xl mb-3">💜</div>
+                        <h3 class="font-shadows text-4xl font-regular text-accent">Why It Matters</h3>
+                        <p class="text-white/70">Access to clean supplies,  naloxone (Narcan) , and compassion prevents disease, reduces stigma, and saves lives in our community.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Programs Section (Collapsible/Accordion) -->
+        <section id="programs" class="py-20 p-6 bg-[--color-background]">
+            <div class="container mx-auto max-w-5xl">
+                <h2 class="text-4xl font-montserrat font-regular text-center mb-12 border-b-2 border-accent/50 pb-4">Our Core Programs</h2>
+
+                <div class="space-y-4" id="program-accordion">
+
+                    <!-- Program Card 1: Safer Use & Disposal - Keeping Montserrat for interactive headers -->
+                    <div class="program-card bg-primary rounded-xl overflow-hidden border border-accent/30 glowing-shadow">
+                        <button class="program-header w-full flex justify-between items-center p-6 text-left font-montserrat text-xl font-semibold text-white hover:bg-primary/90 transition duration-200 focus:outline-none">
+                            Safer Use &amp; Disposal
+                            <span class="text-accent text-3xl">+</span>
+                        </button>
+                        <div class="program-content">
+                            <div class="p-6 pt-0 text-white/70 space-y-4">
+                                <p class="font-regular text-accent">Safety isn't a luxury — it’s a right.</p>
+                                <p>We provide  sterile supplies  and confidential safe disposal resources to reduce bloodborne diseases like HIV and Hep C. Our low-threshold approach ensures people can access what they need, judgment-free, to stay as healthy as possible.</p>
+                                <p class="text-sm italic">Who it's for: Individuals who use drugs in the Athens area.</p>
+                                <a href="/contact" class="inline-block mt-3 px-4 py-2 text-sm bg-accent text-primary rounded-lg font-semibold hover:bg-white transition duration-200">
+                                    Find Outreach Hours
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program Card 2: Naloxone Access & Training - Keeping Montserrat for interactive headers -->
+                    <div class="program-card bg-primary rounded-xl overflow-hidden border border-accent/30 glowing-shadow">
+                        <button class="program-header w-full flex justify-between items-center p-6 text-left font-montserrat text-xl font-regular text-white hover:bg-primary/90 transition duration-200 focus:outline-none">
+                            Naloxone Access &amp; Training
+                            <span class="text-accent text-3xl">+</span>
+                        </button>
+                        <div class="program-content">
+                            <div class="p-6 pt-0 text-white/70 space-y-4">
+                                <p class="font-regular text-accent">Overdose deaths are preventable.</p>
+                                <p>We offer  free naloxone (Narcan)  kits and training to anyone in the community—participants, family, friends, and local businesses. When you're trained, you're empowered to save a life.</p>
+                                <p class="text-sm italic">Why it matters: Having Narcan available is one of the most effective ways to reduce fatal overdoses.</p>
+                                <a href="/contact" class="inline-block mt-3 px-4 py-2 text-sm bg-accent text-primary rounded-lg font-semibold hover:bg-white transition duration-200">
+                                    Request Training
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program Card 3: Peer Support - Keeping Montserrat for interactive headers -->
+                    <div class="program-card bg-primary rounded-xl overflow-hidden border border-accent/30 glowing-shadow">
+                        <button class="program-header w-full flex justify-between items-center p-6 text-left font-montserrat text-xl font-regular text-white hover:bg-primary/90 transition duration-200 focus:outline-none">
+                            Peer Support
+                            <span class="text-accent text-3xl">+</span>
+                        </button>
+                        <div class="program-content">
+                            <div class="p-6 pt-0 text-white/70 space-y-4">
+                                <p class="font-regular text-accent">Lived-experience, connection, listening without judgment.</p>
+                                <p>Our team includes people with  lived experience . This means we offer support, help with goal-setting, and act as a reliable, compassionate link to other resources—because we've been there, too.</p>
+                                <p class="text-sm italic">How it works: Confidential conversations centered on your goals and autonomy, not ours.</p>
+                                <a href="/contact" class="inline-block mt-3 px-4 py-2 text-sm bg-accent text-primary rounded-lg font-semibold hover:bg-white transition duration-200">
+                                    Connect with a Peer
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Our Values -->
+        <section id="values" class="py-20 p-6 bg-primary">
+            <div class="container mx-auto max-w-7xl">
+                <h2 class="text-4xl font-montserrat font-regular text-center mb-16 border-b-2 border-accent/50 pb-4">The Light We Live By: Our Values</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Value 1: Respect - APPLYING font-shadows HERE -->
+                    <div class="p-6 bg-[--color-background] rounded-xl border border-white/10 glowing-shadow space-y-3">
+                        <div class="text-accent text-2xl mb-2">✨</div>
+                        <h3 class="font-shadows text-4xl font-regular text-accent">Respect</h3>
+                        <p class="text-white/70 text-sm">Every person has worth — we use people-first, non-stigmatizing language in all our work.</p>
+                    </div>
+
+                    <!-- Value 2: Equity - APPLYING font-shadows HERE -->
+                    <div class="p-6 bg-[--color-background] rounded-xl border border-white/10 glowing-shadow space-y-3">
+                        <div class="text-accent text-2xl mb-2">⚖️</div>
+                        <h3 class="font-shadows text-4xl font-regular text-accent">Equity</h3>
+                        <p class="text-white/70 text-sm">We actively work to reach those left behind and underserved by traditional systems and care models.</p>
+                    </div>
+
+                    <!-- Value 3: Empowerment - APPLYING font-shadows HERE -->
+                    <div class="p-6 bg-[--color-background] rounded-xl border border-white/10 glowing-shadow space-y-3">
+                        <div class="text-accent text-2xl mb-2">🔑</div>
+                        <h3 class="font-shadows text-4xl font-regular text-accent">Empowerment</h3>
+                        <p class="text-white/70 text-sm">People make their own choices about their lives and health — we just make those choices safer.</p>
+                    </div>
+
+                    <!-- Value 4: Collaboration - APPLYING font-shadows HERE -->
+                    <div class="p-6 bg-[--color-background] rounded-xl border border-white/10 glowing-shadow space-y-3">
+                        <div class="text-accent text-2xl mb-2">🔗</div>
+                        <h3 class="font-shadows text-4xl font-regular text-accent">Collaboration</h3>
+                        <p class="text-white/70 text-sm">We glow brighter together. We build partnerships to expand harm reduction across Athens, GA.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Get Involved Section -->
+        <section id="involved" class="py-20 p-6 bg-[--color-background]">
+            <div class="container mx-auto max-w-7xl">
+                <h2 class="text-4xl font-montserrat font-regular text-center mb-6 border-b-2 border-accent/50 pb-4">Get Involved — Shine a Light With Us</h2>
+                <p class="text-xl text-white/80 max-w-4xl mx-auto text-center mb-16">
+                    There are many ways to help our neighbors: volunteer on an outreach team, host a supply drive, donate funds or supplies, or just share our compassionate work with your network.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1: Volunteer - APPLYING font-shadows HERE -->
+                    <div class="bg-primary p-8 rounded-xl glowing-shadow border border-accent/30 space-y-4">
+                        <h3 class="text-2xl font-shadows font-regular text-accent">Volunteer</h3>
+                        <p class="text-white/70">Join our compassionate outreach team or help assemble life-saving kits. Your time and heart make our work possible.</p>
+                        <a href="https://thefireflycollective.org/volunteer-join/" class="block w-full text-center px-6 py-3 bg-accent text-primary font-bold rounded-lg hover:bg-white transition duration-300">
+                            Sign Up to Volunteer
+                        </a>
+                    </div>
+
+                    <!-- Card 2: Donate - APPLYING font-shadows HERE -->
+                    <div class="bg-primary p-8 rounded-xl glowing-shadow border border-accent/30 space-y-4">
+                        <h3 class="text-2xl font-shadows font-regular text-accent">Donate Funds</h3>
+                        <p class="text-white/70 font-bold">A sample of your impact:</p>
+                        <ul class="text-white/70 list-disc list-inside space-y-1 ml-4">
+                            <li>$25 = 4 wound care kits.</li>
+                            <li>$50 = Safer supplies for 10 neighbors.</li>
+                            <li>$100 = 2 weeks of gas for rural outreach drops.</li>
+                        </ul>
+                        <a href="https://donate.stripe.com/00waEPboz4Sp6548WHbo400" target="_blank" class="block w-full text-center px-6 py-3 bg-accent text-primary font-bold rounded-lg hover:bg-white transition duration-300">
+                            Donate Now
+                        </a>
+                    </div>
+
+                    <!-- Card 3: Partner - APPLYING font-shadows HERE -->
+                    <div class="bg-primary p-8 rounded-xl glowing-shadow border border-accent/30 space-y-4">
+                        <h3 class="text-2xl font-shadows font-regular text-accent">Partner</h3>
+                        <p class="text-white/70">Are you a local church, business, or fellow nonprofit? Let's collaborate to expand harm reduction and peer support in Athens.</p>
+                        <a href="https://thefireflycollective.org/contact/" class="block w-full text-center px-6 py-3 bg-accent text-primary font-bold rounded-lg hover:bg-white transition duration-300">
+                            Partner With Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+        <!-- 8. Footer (Replaces Contact section) -->
+       <footer id="contact" class="bg-primary py-20 p-6 border-t border-accent/20">
+    <div class="container mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-12">
+
+        <div>
+            <h2 class="text-4xl font-montserrat font-bold mb-6 text-white/90">Get In Touch</h2>
+            <p class="text-white/70 mb-8">Have a question, request, or proposal? Click the button below to open our secure contact form.</p>
+            <a href="https://thefireflycollective.org/contact" target="_blank" class="firefly-btn block w-full text-center px-6 py-3 bg-accent text-primary font-bold rounded-lg hover:bg-white transition duration-300">
+                Contact Us
+            </a>
+        </div>
+
+        <div>
+            <h3 class="text-2xl font-shadows font-bold mb-4 text-accent">Need Help Now?</h3>
+            <div class="bg-[--color-background] p-6 rounded-xl border border-red-500/50 space-y-4">
+                <div class="border-b border-red-500/30 pb-3">
+                    <p class="text-lg font-bold text-red-400 mb-1">Never Use Alone Hotline</p>
+                    <p class="text-sm text-white/70">800-484-3731 or 877-696-1996</p>
+                </div>
+                <div>
+                    <p class="text-lg font-bold text-red-400 mb-1">Advantage Crisis Center</p>
+                    <p class="text-sm text-white/70">(Serving the greater Athens Areas)</p>
+                    <p class="text-sm text-white/70 mt-1">(800) 715-4225</p>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-2xl font-shadows font-bold mb-4 text-accent">Quick Links</h3>
+            <div class="flex flex-col space-y-2 text-white/80 pb-6 border-b border-white/10 mb-6">
+                <a href="#programs" class="hover:text-accent transition duration-200">Request Naloxone</a>
+                <a href="https://thefireflycollective.org/supply-drive/" class="hover:text-accent transition duration-200">Host a Supply Drive</a>
+                <a href="https://thefireflycollective.org/portal" target="_blank" class="hover:text-accent transition duration-200">Cloud Platform</a>
             </div>
 
-            <!-- CTA Section -->
-            <section class="text-center bg-[#2a2a44] p-8 md:p-12 rounded-2xl shadow-lg border border-opacity-30 border-[#ffa726]">
-                <h3 class="montserrat text-3xl md:text-4xl text-[#ffa726] mb-4">Get Involved & Shine a Light with Us</h3>
-                <p class="text-lg leading-relaxed mb-6">
-                    Whether you have a few hours to give or want to provide a one-time gift, every act of support helps us continue our vital work in Athens, GA. We believe in the power of our community to care for its members, and we can’t do this work without you.
-                </p>
-                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
-                    <a href="#" class="bg-[#ffa726] text-[#1a1a2e] font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
-                        Join Our Team
-                    </a>
-                    <a href="#" class="bg-[#ffa726] text-[#1a1a2e] font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
-                        Give Today
-                    </a>
-                </div>
-            </section>
-        </main>
+            <h3 class="text-lg font-bold mb-3 text-white">Follow Us</h3>
+            <div class="space-x-4 text-white/80">
+                <a href="https://instagram.com/fireflycollectiveathens" target="_blank" class="hover:text-accent transition duration-200">Instagram</a>
+                <a href="https://facebook.com/fireflycollectiveathens" target="_blank" class="hover:text-accent transition duration-200">Facebook</a>
+            </div>
+        </div>
     </div>
 
-    <script>
+    <div class="container mx-auto max-w-6xl mt-12 text-center text-sm text-white/50 border-t border-white/10 pt-6">
+        <p class="mb-1">© The Firefly Collective — Athens, GA | <span class="text-accent/80">A Peer-Led Harm Reduction Organization.</span></p>
+		<p class="mb-1">View our Privacy Policy & Terms & Conditions <a href="https://thefireflycollective.org/privacy/">Here</a></p>
+		</p>
+        <a href="#top" class="hover:text-accent transition duration-200 text-xs">Back to Top ↑</a>
+    </div>
+</footer>
+
+      <script>
+		  
+  document.addEventListener('DOMContentLoaded', () => {
+    const el = document.querySelector('[data-logout]');
+    if (el) el.addEventListener('click', () => {/* ... */});
+  });
+		  
+        // --- FIREFLY ANIMATION SCRIPT ---
         document.addEventListener('DOMContentLoaded', () => {
             const container = document.getElementById('firefly-container');
-            const numFireflies = 30; // A larger number for a fuller effect
-
+            // Create a large number of fireflies for a good visual effect
+            const numFireflies = 40; 
             for (let i = 0; i < numFireflies; i++) {
                 const firefly = document.createElement('div');
                 firefly.className = 'firefly';
-                
-                // Randomize starting position
+                // Random starting position within the whole viewport
                 firefly.style.top = `${Math.random() * 100}vh`;
                 firefly.style.left = `${Math.random() * 100}vw`;
                 
-                // Randomize animation duration and delay for a less synchronized effect
-                firefly.style.animationDuration = `${10 + Math.random() * 10}s`;
+                // Randomize animation durations and delays for a natural, twinkling effect
+                firefly.style.animation = `
+                    glow ${10 + Math.random() * 10}s infinite, 
+                    move-firefly ${20 + Math.random() * 20}s infinite ease-in-out
+                `;
                 firefly.style.animationDelay = `${Math.random() * 10}s`;
                 
                 container.appendChild(firefly);
             }
         });
-    </script>
-</body>
-</html>
+        // --- END FIREFLY ANIMATION SCRIPT ---
+
+
+        // Smooth scrolling for internal anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Only prevent default if it's not the mobile menu close (handled inline)
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Program Card Toggle Logic
+        document.getElementById('program-accordion').addEventListener('click', function(e) {
+            let header = e.target.closest('.program-header');
+            if (header) {
+                let card = header.closest('.program-card');
+                let content = card.querySelector('.program-content');
+                let icon = header.querySelector('span');
+                
+                // Toggle active state on the clicked card
+                card.classList.toggle('active');
+
+                if (card.classList.contains('active')) {
+                    // Set max-height to scroll height to enable transition
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.textContent = '–'; // Use an en-dash for a cleaner look
+                } else {
+                    // Set max-height to 0 to collapse
+                    content.style.maxHeight = "0";
+                    icon.textContent = '+';
+                }
+            }
+        });
+
+document.addEventListener("DOMContentLoaded", function() {
+  const modal = document.getElementById("formModal");
+  const openBtn = document.getElementById("openFormModal");
+  const closeBtn = document.getElementById("closeFormModal");
+
+  openBtn.addEventListener("click", () => modal.classList.remove("hidden"));
+  closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modal.classList.add("hidden");
+  });
+});
+</script>
