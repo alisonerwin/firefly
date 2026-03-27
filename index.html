@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Firefly Collective | Athens, GA</title>
+  <style>
+    :root {
+      --ff-bg: #1a1122;
+      --ff-surface: #241533;
+      --ff-accent: #FFA726;
+      --ff-text: #ffffff;
+      --ff-text-soft: rgba(255, 255, 255, 0.76);
+      --ff-text-muted: rgba(255, 255, 255, 0.5);
+      --ff-border: rgba(255, 255, 255, 0.1);
+      --ff-radius-xl: 32px;
+    }
+
+    body { margin: 0; font-family: 'Inter', sans-serif; background: var(--ff-bg); color: var(--ff-text); scroll-behavior: smooth; }
+    .ff-container { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+    
+    /* Navigation */
+    .ff-topbar { position: sticky; top: 0; background: rgba(26, 17, 34, 0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--ff-border); z-index: 100; }
+    .ff-topbar__inner { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+    .ff-nav { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ff-nav a { color: var(--ff-text-soft); text-decoration: none; cursor: pointer; transition: 0.3s; }
+    .ff-nav a:hover, .ff-nav a.active { color: var(--ff-accent); }
+
+    .ff-nav-cta {
+      background: rgba(255, 167, 38, 0.1);
+      border: 1px solid var(--ff-accent);
+      color: var(--ff-accent) !important;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: all 0.3s ease !important;
+    }
+    .ff-nav-cta:hover, .ff-nav-cta.active {
+      background: var(--ff-accent) !important;
+      color: #1a1122 !important;
+    }
+
+    /* Content Area */
+    #page-content { transition: opacity 0.4s ease, transform 0.4s ease; padding: 60px 0; min-height: 70vh; }
+    .fade-out { opacity: 0; transform: translateY(10px); }
+    
+    .ff-hero h1 { font-size: clamp(2.5rem, 5vw, 4.4rem); line-height: 1.1; margin: 0; }
+    .ff-hero .sub { font-size: 20px; color: var(--ff-text-soft); margin-top: 24px; max-width: 800px; line-height: 1.5; }
+    .ff-hero .support { font-size: 16px; color: var(--ff-text-muted); margin-top: 16px; font-style: italic; }
+
+    /* Grids */
+    .ff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 48px; }
+    .ff-grid--full { grid-template-columns: 1fr; } 
+    
+    .ff-card { background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius-xl); padding: 36px; transition: 0.3s; display: flex; flex-direction: column; position: relative; }
+    .ff-card:hover { transform: translateY(-5px); border-color: var(--ff-accent); }
+    .ff-card h3 { color: var(--ff-accent); margin-top: 0; font-size: 24px; }
+    .ff-card p { font-size: 16px; color: var(--ff-text-soft); line-height: 1.6; flex-grow: 1; }
+
+    /* Elements */
+    .ff-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ff-accent); opacity: 0.7; margin-bottom: 12px; font-weight: 700; }
+    .ff-link { margin-top: 24px; font-size: 14px; font-weight: 700; color: var(--ff-accent); text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .ff-btn { display: inline-block; background: var(--ff-accent); color: #1a1122; padding: 14px 28px; border-radius: 999px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-family: inherit; margin-top: 32px; }
+    .ff-btn--outline { background: transparent; border: 1px solid var(--ff-border); color: var(--ff-text); margin-left: 12px; }
+    .ff-btn--outline:hover { border-color: var(--ff-accent); color: var(--ff-accent); }
+
+    /* Accordion */
+    .ff-accordion { margin: 32px 0; border-top: 1px solid var(--ff-border); }
+    .ff-accordion details { border-bottom: 1px solid var(--ff-border); padding: 24px 0; }
+    .ff-accordion summary { font-size: 20px; font-weight: 700; color: var(--ff-accent); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .ff-accordion summary::after { content: '+'; font-size: 24px; transition: 0.3s; }
+    .ff-accordion details[open] summary::after { content: '-'; transform: rotate(90deg); }
+    .ff-accordion-content { padding-top: 24px; color: var(--ff-text-soft); line-height: 1.8; }
+    
+    /* Schedule specific */
+    .ff-schedule-item { border-left: 3px solid var(--ff-accent); padding-left: 20px; margin-bottom: 32px; }
+    .ff-schedule-day { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ff-accent); }
+    .ff-schedule-time { font-size: 24px; font-weight: 700; margin: 4px 0; }
+    .ff-schedule-loc { color: var(--ff-text-soft); font-size: 16px; }
+
+    /* Forms */
+    .ff-form-container { background: rgba(0,0,0,0.15); padding: 40px; border-radius: var(--ff-radius-xl); border: 1px dashed var(--ff-border); margin-top: 40px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <header class="ff-topbar">
+    <div class="ff-container ff-topbar__inner">
+      <div style="font-weight: 800; font-size: 18px; letter-spacing: 0.1em;">✨ THE FIREFLY COLLECTIVE</div>
+      <nav class="ff-nav">
+        <a onclick="showPage('home')" id="link-home">Home</a>
+        <a onclick="showPage('about')" id="link-about">About</a>
+        <a onclick="showPage('programs')" id="link-programs">Programs</a>
+        <a onclick="showPage('schedule')" id="link-schedule">Schedule</a>
+        <a onclick="showPage('resources')" id="link-resources">Resources</a>
+        <a onclick="showPage('involved')" id="link-involved" class="ff-nav-cta">Get Involved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ff-container">
+    <div id="page-content"></div>
+  </main>
+
+  <script>
+    const pages = {
+      home: {
+        title: "No One Should Be Left <span style='color:var(--ff-accent)'>in the Dark.</span>",
+        sub: "The Firefly Collective works alongside our neighbors in Athens, Georgia to provide compassionate harm reduction support, life-saving resources, and community-centered care.",
+        support: "We believe every person deserves dignity, practical support, and the chance to be met with respect exactly where they are.",
+        cta: `
+          <div style="display: flex; gap: 12px;">
+            <button onclick="showPage('involved')" class="ff-btn">Join the Work</button>
+            <button onclick="showPage('schedule')" class="ff-btn ff-btn--outline">Find Outreach Hours</button>
+          </div>`,
+        cards: [
+          { h: "Why This Matters", p: "Across our communities, too many people face preventable harm, isolation, and barriers to care. We show up to change that with practical support." },
+          { h: "Dignity-First", p: "Support should be grounded in the realities people navigate every day—without judgment or conditions." }
+        ]
+      },
+      about: {
+        title: "Who We <span style='color:var(--ff-accent)'>Are</span>",
+        sub: "A grassroots, peer-led collective in Athens, GA—people with lived experience, dedicated volunteers, and allies working together.",
+        support: "We don’t exist to fix people. We exist to walk beside them—offering light, tools, and trust along the way.",
+        cards: [
+          { h: "Respect", p: "Every person has worth—we use person-first language in all our work." },
+          { h: "Equity", p: "We actively work to reach those left behind and underserved by traditional systems and care models." },
+          { h: "Empowerment", p: "People make their own choices about their lives and health—we just make those choices safer." },
+          { h: "Collaboration", p: "We glow brighter together. We build partnerships to expand harm reduction across Athens." }
+        ]
+      },
+      programs: {
+        title: "Practical Support. <span style='color:var(--ff-accent)'>Compassionate Care.</span>",
+        sub: "Meeting immediate needs and helping people stay safer, healthier, and more connected.",
+        support: "Our work focuses on low-threshold outreach, specifically where transportation and geography are barriers.",
+        cards: [
+          { h: "Safer Use", p: "Sterile supplies and confidential safe disposal to reduce health risks and empower autonomy.", linkText: "Find Outreach Hours →", action: "schedule" },
+          { h: "Naloxone", p: "Free kits and training because every overdose is preventable. Empowering the community to save lives.", linkText: "Request Training →", action: "involved" },
+          { h: "Peer Support", p: "Lived experience acting as a reliable, compassionate link to resources without judgment.", linkText: "Connect with a Peer →", action: "involved" }
+        ]
+      },
+      schedule: {
+        title: "Outreach <span style='color:var(--ff-accent)'>Schedule</span>",
+        sub: "We bring care directly to the community. Find us at these locations throughout the week for supplies, Naloxone, and support.",
+        support: "Note: Locations and times are subject to change based on weather and community needs. Follow us on Instagram for real-time updates.",
+        layout: "full",
+        cards: [
+          { 
+            h: "Weekly Mobile Stops", 
+            p: "Our mobile unit visits key corridors in Athens to ensure accessibility for those with limited transportation.",
+            fullContent: `
+              <div class="ff-schedule-item">
+                <div class="ff-schedule-day">Monday</div>
+                <div class="ff-schedule-time">2:00 PM – 4:00 PM</div>
+                <div class="ff-schedule-loc">East Athens Neighborhood (Contact for exact drop point)</div>
+              </div>
+              <div class="ff-schedule-item">
+                <div class="ff-schedule-day">Wednesday</div>
+                <div class="ff-schedule-time">10:00 AM – 12:00 PM</div>
+                <div class="ff-schedule-loc">North Athens / Highway 29 Corridor</div>
+              </div>
+              <div class="ff-schedule-item">
+                <div class="ff-schedule-day">Friday</div>
+                <div class="ff-schedule-time">4:00 PM – 6:00 PM</div>
+                <div class="ff-schedule-loc">Mobile Drop-offs (Scheduled via text/request)</div>
+              </div>
+              <p style="font-size:14px; color:var(--ff-text-muted);">Need a kit outside these hours? <a onclick="showPage('involved')" style="color:var(--ff-accent); cursor:pointer;">Contact us</a> to arrange a discreet drop-off.</p>
+            `
+          }
+        ]
+      },
+      impact: {
+        title: "Every number represents <span style='color:var(--ff-accent)'>a moment of care.</span>",
+        sub: "Measured in supplies shared, conversations held, and trust built over time.",
+        support: "Community care turns into real-world action. Even when we are small, our work is real.",
+        cards: [
+          { h: "24+", p: "Outreach efforts this year, reaching neighbors where they are." },
+          { h: "300+", p: "Naloxone kits distributed to the Athens community." },
+          { h: "150+", p: "Neighbors supported through direct outreach and connection." }
+        ]
+      },
+      resources: {
+        title: "Education & <span style='color:var(--ff-accent)'>Resources</span>",
+        sub: "Practical guidance and community support pathways to help you navigate harm reduction in Athens.",
+        support: "Information is a form of care. These guides are built to empower neighbors and allies alike.",
+        cards: [
+          { 
+            tag: "Philosophy & Roots", h: "Harm Reduction 101", p: "Explore our core philosophy and the activist history that built this movement.", 
+            linkText: "Read Guide →",
+            fullContent: `<div style="max-width:800px; margin:0 auto; text-align:left;"><h2 style="color:var(--ff-accent); font-size:32px;">Harm Reduction 101</h2><div class="ff-accordion"><details open><summary>Our Philosophy</summary><div class="ff-accordion-content"><p>\"Staying alive is enough...\"</p></div></details></div><button onclick="showPage('resources')" class="ff-btn">Back</button></div>`
+          },
+          { 
+            tag: "Prevention", h: "Naloxone Basics", p: "Recognize an overdose and learn the Firefly protocol for responding with calm and care.", linkText: "View Guide →",
+            fullContent: `<div style="max-width:800px; margin:0 auto; text-align:left;"><h2 style="color:var(--ff-accent); font-size:32px;">Naloxone Protocol</h2><button onclick="showPage('resources')" class="ff-btn">Back</button></div>`
+          },
+          { 
+            tag: "Navigation", h: "Athens Support Paths", p: "Advantage Crisis Center: (800) 715-4225. Never Use Alone: 800-484-3731.", 
+            linkText: "Connect Now →",
+            fullContent: `<div style="max-width:800px; margin:0 auto; text-align:left;"><h2 style="color:var(--ff-accent); font-size:32px;">Support Paths</h2><button onclick="showPage('resources')" class="ff-btn">Back</button></div>`
+          }
+        ]
+      },
+      involved: {
+        layout: "full",
+        title: "Get <span style='color:var(--ff-accent)'>Involved</span>",
+        sub: "There are many ways to support your neighbors in Athens.",
+        support: "Volunteer, host a supply drive, or partner with us to expand harm reduction.",
+        cards: [
+          { 
+            h: "Volunteer", p: "Join our outreach team or help assemble life-saving kits.",
+            linkText: "Sign Up to Volunteer →",
+            fullContent: `<div style="max-width:800px; margin:0 auto; text-align:left;"><h2 style="color:var(--ff-accent); font-size:32px;">Volunteer</h2><div class="ff-form-container"><p>Form Placeholder</p></div><button onclick="showPage('involved')" class="ff-btn">Back</button></div>`
+          },
+          { 
+            h: "Donate", p: "Your support helps us provide safer supplies, naloxone, and consistent outreach.",
+            impactList: [ ["$25", "4 wound care kits"], ["$50", "Safer supplies for 10 neighbors"], ["$100", "2 weeks of gas for rural outreach drops"] ]
+          },
+          { 
+            h: "Partner", p: "Are you a local business or nonprofit? Let’s collaborate to expand care in Athens.",
+            linkText: "Partner With Us →",
+            fullContent: `<div style="max-width:800px; margin:0 auto; text-align:left;"><h2 style="color:var(--ff-accent); font-size:32px;">Partner</h2><div class="ff-form-container"><p>Form Placeholder</p></div><button onclick="showPage('involved')" class="ff-btn">Back</button></div>`
+          }
+        ]
+      }
+    };
+
+    function showPage(key) {
+      const container = document.getElementById('page-content');
+      container.classList.add('fade-out');
+      setTimeout(() => {
+        const p = pages[key];
+        let gridClass = p.layout === "full" ? "ff-grid ff-grid--full" : "ff-grid";
+        container.innerHTML = `
+          <div class="ff-hero">
+            <h1>${p.title}</h1>
+            <p class="sub">${p.sub}</p>
+            <p class="support">${p.support}</p>
+            ${p.cta || ''}
+          </div>
+          <div class="${gridClass}">
+            ${p.cards.map((c, index) => `
+              <div class="ff-card">
+                ${c.tag ? `<div class="ff-tag">${c.tag}</div>` : ''}
+                <h3>${c.h}</h3>
+                <p>${c.p}</p>
+                ${c.impactList ? `<ul class="ff-impact-list">${c.impactList.map(i => `<li><span>${i[0]}</span> = ${i[1]}</li>`).join('')}</ul>` : ''}
+                ${c.fullContent ? `<div style="margin-top:24px;">${c.fullContent}</div>` : ''}
+                ${c.linkText ? `<a onclick="showPage('${c.action || key}')" class="ff-link">${c.linkText}</a>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.classList.remove('fade-out');
+        document.querySelectorAll('.ff-nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById(`link-${key}`).classList.add('active');
+        window.scrollTo(0, 0);
+      }, 400);
+    }
+
+    function showDetail(pageKey, cardIndex) {
+      const container = document.getElementById('page-content');
+      container.classList.add('fade-out');
+      setTimeout(() => {
+        const content = pages[pageKey].cards[cardIndex].fullContent;
+        container.innerHTML = content;
+        container.classList.remove('fade-out');
+        window.scrollTo(0, 0);
+      }, 400);
+    }
+
+    showPage('home');
+  </script>
+</body>
+</html>
